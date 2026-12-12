@@ -2048,8 +2048,11 @@ function paintBank() {
 function aBankQ() {
   adminFrame('a-bank', 'Editor Bank Soal');
   if (!cache.bk) adminBody(skel(1, 60) + skel(1, 400));
+  const rid0 = S.rid; let drawn = false;
   swr('bk', 'bankList', {}, d => {
     if (S.route !== 'a-bq') return;
+    if (drawn && S.rid === rid0) return; /* data susulan dari server tidak boleh menimpa soal yang sedang diketik */
+    drawn = true;
     const first = QE.pk !== S.params; QE.pk = S.params;
     QE.bank = true; QE.exam = { id: '__bank', judul: 'Bank Soal' }; QE.qs = d.questions;
     if (first) { QE.cur = S.params.id ? Math.max(0, QE.qs.findIndex(q => q.id === S.params.id)) : -1; QE.dirty = false; }
@@ -2541,7 +2544,7 @@ document.addEventListener('change', ev => {
   }
 });
 /* peringatan bila menutup tab saat ujian berlangsung */
-window.addEventListener('beforeunload', ev => { if (C && !C.finishing && S.route === 'exam') { ev.preventDefault(); ev.returnValue = ''; } });
+window.addEventListener('beforeunload', ev => { if ((C && !C.finishing && S.route === 'exam') || (QE.dirty && S.route === 'a-bq')) { ev.preventDefault(); ev.returnValue = ''; } });
 window.addEventListener('online', () => { if (C && C.dirty) flushSave(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && C && C.dirty) flushSave(); else resync(false); });
 
@@ -2551,7 +2554,8 @@ let lastSync = Date.now();
 function resync(force) {
   if (document.hidden || !S.route) return;
   const now = Date.now(); if (!force && now - lastSync < 3000) return; lastSync = now;
-  if (['exam', 'login', 'a-acc'].indexOf(S.route) > -1 || $('#modal').classList.contains('open')) return;
+  if (['exam', 'login', 'a-acc', 'a-bq', 'a-home'].indexOf(S.route) > -1 || $('#modal').classList.contains('open')) return; /* halaman editor tidak pernah digambar ulang otomatis */
+  if (QE.dirty && S.route === 'a-q') return;
   const ae = document.activeElement;
   if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !ae.closest('#modal')) return;
   if (S.user && S.user.role === 'admin') swr('adash', 'adminDash', {}, d => setPending(d.pembayaran.count, d.tagihanVerif && d.tagihanVerif.count)).catch(() => {});
