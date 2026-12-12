@@ -542,3 +542,13 @@ html:has(body.print-card){background:#fff!important}
   .q-split{grid-template-columns:minmax(0,1fr);gap:14px}
   .q-pass{max-height:42vh}.q-ask{max-height:none;overflow:visible;border:0;background:none;padding:0}
 }
+
+/* ---------- CBT: daftar soal sebagai panel navigasi (tersembunyi, dibuka lewat tombol "Daftar Soal") ---------- */
+.cbt-g{grid-template-columns:minmax(0,1fr)!important;max-width:1560px}
+.cbt-g .map-card.sheet{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(380px,92vw);max-height:none;z-index:80;border-radius:24px 0 0 24px;overflow:auto;background:var(--card-solid);transform:translateX(110%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s;box-shadow:-18px 0 48px rgba(15,23,42,.18)}
+.cbt-g .map-card.sheet.open{transform:none;visibility:visible;transition:transform .25s var(--ease)}
+.cbt-g .map-x{display:inline-flex}
+.map-bk{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:opacity .2s}
+.map-card.open + .map-bk{opacity:1;pointer-events:auto}
+.fab-map{display:none!important}
+@media (prefers-reduced-motion:reduce){.cbt-g .map-card.sheet,.map-bk{transition:none}}

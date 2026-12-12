@@ -980,11 +980,11 @@ function pageExam() {
     initCbt(d, a.anon); if (S.route === 'exam') renderCbt();
   }).catch(e => { ls.del('pf_active'); toast(e.message, 'error'); go('home'); });
 }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const m = document.getElementById('cbt-map'); if (m) m.classList.remove('open'); } });
 function renderCbt() {
   setApp('<div class="cbt-top"><div class="row gap-s"><span class="tile" style="width:38px;height:38px;border-radius:12px;background:var(--pri);color:#fff">' + ico('functions') + '</span><div><b style="display:block;line-height:1.2">' + esc(C.exam.judul) + '</b><span class="xs muted">Peserta: ' + esc(C.nama) + '</span></div></div>' +
-    '<div class="row gap-s wrapf"><span class="save-ind" id="sv"><i></i><span>Tersimpan</span></span><span class="timer" id="timer">' + ico('timer') + '<span id="tm">--:--</span></span><button class="btn btn-danger s" data-act="finish">' + ico('flag', 'sm') + 'Selesai</button><button class="icon-btn" data-act="theme" aria-label="Ganti tema">' + ico(isDark() ? 'light_mode' : 'dark_mode') + '</button></div></div>' +
-    '<div class="cbt-g"><div id="cbt-main"></div><aside class="map-card glass sheet" id="cbt-map" aria-label="Peta soal"></aside></div>' +
-    '<button class="btn btn-pri fab-map" data-act="map-open">' + ico('grid_view', 'sm') + 'Peta Soal</button>');
+    '<div class="row gap-s wrapf"><span class="save-ind" id="sv"><i></i><span>Tersimpan</span></span><span class="timer" id="timer">' + ico('timer') + '<span id="tm">--:--</span></span><button class="btn btn-sec s" data-act="map-open" aria-haspopup="dialog" aria-controls="cbt-map">' + ico('grid_view', 'sm') + 'Daftar Soal</button><button class="btn btn-danger s" data-act="finish">' + ico('flag', 'sm') + 'Selesai</button><button class="icon-btn" data-act="theme" aria-label="Ganti tema">' + ico(isDark() ? 'light_mode' : 'dark_mode') + '</button></div></div>' +
+    '<div class="cbt-g"><div id="cbt-main"></div><aside class="map-card glass sheet" id="cbt-map" aria-label="Daftar soal"></aside><div class="map-bk" data-act="map-close"></div></div>');
   paintCbt();
   clearInterval(C.timer); clearInterval(C.autoT);
   tick(); C.timer = setInterval(tick, 1000);
@@ -1010,7 +1010,7 @@ function cbtMain() {
 function cbtMap() {
   const n = C.qs.length; let a = 0, m = 0;
   C.qs.forEach(q => { if (answered(q)) a++; if (C.mk[q.id]) m++; });
-  return '<div class="row between"><h3 class="row gap-s" style="font-size:18px">' + ico('grid_view') + 'Peta Soal</h3><div class="row gap-s">' + chip(n + ' soal', 'blue') + '<button class="icon-btn map-x" data-act="map-close" aria-label="Tutup peta">' + ico('close') + '</button></div></div>' +
+  return '<div class="row between"><h3 class="row gap-s" style="font-size:18px">' + ico('grid_view') + 'Daftar Soal</h3><div class="row gap-s">' + chip(n + ' soal', 'blue') + '<button class="icon-btn map-x" data-act="map-close" aria-label="Tutup daftar soal">' + ico('close') + '</button></div></div>' +
     '<div class="cnt3"><div><b>' + a + '</b><span>Terjawab</span></div><div><b>' + (n - a) + '</b><span>Belum</span></div><div class="am"><b>' + m + '</b><span>Ragu</span></div></div>' +
     '<div class="qmap">' + C.qs.map((q, i) => '<button class="' + (answered(q) ? 'ans ' : '') + (C.mk[q.id] ? 'mk ' : '') + (i === C.cur ? 'cur' : '') + '" data-act="goq" data-i="' + i + '" aria-label="Soal ' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>' +
     '<div class="row gap wrapf xs muted" style="margin-top:14px"><span class="row gap-s"><i class="dot" style="background:var(--pri)"></i>Terjawab</span><span class="row gap-s"><i class="dot" style="background:var(--tint)"></i>Belum</span><span class="row gap-s"><i class="dot" style="background:var(--amber)"></i>Ragu</span></div>' +
