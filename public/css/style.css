@@ -529,3 +529,16 @@ html:has(body.print-card){background:#fff!important}
 .kp-fill tr.on td,.kp-fill tr.on td *{color:#000!important}
 .kp-fill tr.on td:nth-child(-n+2),.kp-fill tr.on td.kp-pf{color:transparent!important}
 @media screen{.kp-fill{outline:1px dashed #cbd5e1}.kp-fill tr.on td,.kp-fill tr.on td *{color:#1a2233!important}.kp-fill tr.on td:nth-child(-n+2){color:#94a3b8!important}.kp-fill tr.on td.kp-pf{color:transparent!important}}
+
+/* ---------- soal dengan wacana: dua kolom (kiri wacana, kanan pertanyaan + opsi) ---------- */
+.q-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:14px 0}
+.q-pass,.q-ask{min-width:0;max-height:68vh;overflow:auto;overscroll-behavior:contain;padding:6px 18px 14px;border:1px solid var(--border);border-radius:16px;background:transparent}
+.q-pass{background:rgba(37,99,235,.045)}
+.q-pass:focus-visible{outline:2px solid var(--pri,#2563eb);outline-offset:2px}
+.q-passh{position:sticky;top:0;z-index:1;display:flex;gap:6px;align-items:center;padding:10px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pri,#2563eb);background:inherit}
+.q-pass .q-text,.q-ask .q-text{margin:10px 0}
+.q-split.sm .q-pass,.q-split.sm .q-ask{max-height:360px;padding:4px 12px 10px}
+@media (max-width:900px){
+  .q-split{grid-template-columns:minmax(0,1fr);gap:14px}
+  .q-pass{max-height:42vh}.q-ask{max-height:none;overflow:visible;border:0;background:none;padding:0}
+}
